@@ -127,6 +127,95 @@ reprepro -b /srv/apt includedeb stable ./dist/antigravity_2.0.10_amd64.deb
 
 ---
 
+## ⏰ Automatic updates
+
+Don't want to download and rebuild tarballs by hand? **packaged-gravity** ships
+with an update checker (`check-update.sh`) and a scheduler helper
+(`manage-cron.sh`) that track Google's download page, detect new releases for
+your CPU architecture (`x86_64` or `arm64`), build the matching `.deb`, `.rpm`,
+or `.AppImage`, and optionally install updates automatically.
+
+### Quick setup
+
+```bash
+# 1. Create your personal config (~/.config/packaged-gravity/config.env)
+./manage-cron.sh --init
+
+# 2. Try a read-only check right now
+./check-update.sh --check-only
+
+# 3. Enable the daily scheduled check (systemd user timer, 08:15 local time)
+./manage-cron.sh --install
+
+# 4. Inspect status, next run, installed versions, and latest log
+./manage-cron.sh --status
+```
+
+### Scheduler commands
+
+```bash
+./manage-cron.sh --install                        # systemd timer daily at 08:15
+./manage-cron.sh --install --at 06:30 --accurate  # exact daily time (AccuracySec=1s)
+./manage-cron.sh --install --interval 12h         # every 12 hours
+./manage-cron.sh --install --cron --at 04:00      # classic user crontab instead of systemd
+./manage-cron.sh --run-now                        # trigger a run immediately
+./manage-cron.sh --logs                           # print the latest run log
+./manage-cron.sh --remove                         # disable and remove timer/cron
+```
+
+> **Headless servers & systemd user timers:** User timers only run while you
+> have an active login session unless lingering is enabled. If your server
+> runs unattended, enable lingering once:
+> ```bash
+> sudo loginctl enable-linger "$USER"
+> ```
+
+### Configuration (`~/.config/packaged-gravity/config.env`)
+
+`./manage-cron.sh --init` copies [`config.env.example`](config.env.example) to
+`~/.config/packaged-gravity/config.env`. Every option can also be overridden on
+the command line via `./check-update.sh`:
+
+| Variable | CLI override | Default | Purpose |
+| --- | --- | --- | --- |
+| `PG_PRODUCT` | `--product <agent\|ide\|both>` | `agent` | Which Antigravity product(s) to track |
+| `PG_FORMAT` | `--format <auto\|deb\|rpm\|appimage>` | `auto` | Output package format (`auto` detects `deb` or `rpm`) |
+| `PG_AUTO_INSTALL` | `--install` / `--no-install` | `0` | `0` = build only; `1` = auto-install via `sudo -n` |
+| `PG_NOTIFY_TO` | `--email-to <addr>` | *(empty)* | Recipient email address (enables email notifications) |
+| `PG_NOTIFY_FROM` | `--email-from <addr>` | `packaged-gravity@<host>` | Sender email address |
+| `PG_NOTIFY_MODE` | `--notify <changes\|always\|never>` | `changes` | Email on upgrades/errors only, every run, or never |
+| `PG_KEEP_TARBALLS` | — | `2` | Number of cached tarballs to retain per product |
+| `PG_KEEP_LOGS` | — | `20` | Number of check run logs to keep |
+
+### Unattended auto-install (optional)
+
+By default `PG_AUTO_INSTALL=0` (safe build-only mode). To let scheduled runs
+upgrade your system automatically without prompting for a password, set
+`PG_AUTO_INSTALL=1` in `~/.config/packaged-gravity/config.env` and grant a
+minimal `sudoers` rule scoped strictly to this repo's `dist/` directory:
+
+```bash
+# Debian / Ubuntu — run `sudo visudo -f /etc/sudoers.d/packaged-gravity`
+youruser ALL=(root) NOPASSWD: /usr/bin/dpkg -i /path/to/packaged-gravity/dist/antigravity*.deb
+
+# Fedora / RHEL — run `sudo visudo -f /etc/sudoers.d/packaged-gravity`
+youruser ALL=(root) NOPASSWD: /usr/bin/dnf upgrade -y /path/to/packaged-gravity/dist/antigravity*.rpm
+```
+
+### Email notifications (optional)
+
+If the host has a local MTA (`postfix`, `msmtp-mta`, etc. providing `sendmail`),
+set `PG_NOTIFY_TO="you@example.com"` in `config.env` and verify with:
+
+```bash
+./check-update.sh --test-email
+```
+
+Run logs are stored in `~/.cache/packaged-gravity/` and attached as plain text
+to notification emails.
+
+---
+
 ## 🧩 Dependencies
 
 The build scripts are plain **Bash** plus a few common tools. `build.sh` checks
@@ -231,15 +320,19 @@ Because all packagers share the same staged tree, the `.rpm`, `.deb`, and
 
 ```
 build.sh            entry point: parse args, detect, stage, build
+check-update.sh     upstream release checker, auto-builder & optional auto-installer
+manage-cron.sh      init config and manage systemd user timer / crontab schedules
+config.env.example  configuration template for ~/.config/packaged-gravity/config.env
 lib/
   common.sh         logging + tool-detection helpers
-  detect.sh         product / version / architecture detection + metadata
+  detect.sh         product / version / binary / architecture detection + metadata
   asar.py           tiny dependency-free Electron ASAR reader (version + icon)
   stage.sh          assembles the FHS install tree
   rpm.sh            generates the .spec and runs rpmbuild
   deb.sh            generates DEBIAN/control + maintainer scripts, runs dpkg-deb
   appimage.sh       builds an AppDir and runs appimagetool
   flatpak.sh        generates a flatpak-builder manifest (experimental)
+  notify-mail.sh    sends plain-text email notifications with log attachments
 ```
 
 ---

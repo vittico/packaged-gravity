@@ -13,6 +13,12 @@
 # Scratch / extraction dirs
 /_extract/
 *.tmp
+*.log
+
+# Local user config (config.env.example is tracked)
+config.env
 
 # Local editor / tooling state
 .DS_Store
+__pycache__/
+*.pyc

@@ -30,7 +30,7 @@ build_deb() {
   mkdir -p "$outdir"
   # --root-owner-group makes every file root:root without needing fakeroot,
   # while preserving the setuid bit staged onto chrome-sandbox.
-  dpkg-deb --root-owner-group --build "$root" "$deb" >/dev/null
+  dpkg-deb -Zzstd -z1 --root-owner-group --build "$root" "$deb" >/dev/null
   ok "DEB: $deb"
 }
 
