@@ -21,11 +21,11 @@ jobs:
 
       - name: Syntax check (bash -n)
         run: |
-          bash -n build.sh
+          bash -n build.sh check-update.sh manage-cron.sh
           for f in lib/*.sh; do bash -n "$f"; done
 
       - name: ShellCheck
-        # SC1090/SC1091: sources are resolved at runtime via $LIB_DIR.
+        # SC1090/SC1091: sources are resolved at runtime via $LIB_DIR / config.env.
         # SC2154/SC2034: AG_*/STAGE/WORK globals are set and consumed across the
         #                sibling modules, which ShellCheck analyses in isolation.
-        run: shellcheck -e SC1090,SC1091,SC2154,SC2034 build.sh lib/*.sh
+        run: shellcheck -e SC1090,SC1091,SC2154,SC2034 build.sh check-update.sh manage-cron.sh lib/*.sh
