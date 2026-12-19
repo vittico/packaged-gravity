@@ -255,22 +255,23 @@ prune_cache() {
 
 install_package() {
   local pkg_file="$1" format="$2" install_log="$3"
-  case "$format" in
-    deb)
-      sudo -n dpkg -i "$pkg_file" > "$install_log" 2>&1
-      ;;
-    rpm)
-      if command -v dnf >/dev/null 2>&1; then
-        sudo -n dnf upgrade -y "$pkg_file" > "$install_log" 2>&1
-      else
-        sudo -n rpm -Uvh "$pkg_file" > "$install_log" 2>&1
-      fi
-      ;;
-    appimage)
-      echo "AppImage does not require system installation: $pkg_file" > "$install_log"
-      return 0
-      ;;
-  esac
+  {
+    case "$format" in
+      deb)
+        sudo -n dpkg -i "$pkg_file"
+        ;;
+      rpm)
+        if command -v dnf >/dev/null 2>&1; then
+          sudo -n dnf upgrade -y "$pkg_file"
+        else
+          sudo -n rpm -Uvh "$pkg_file"
+        fi
+        ;;
+      appimage)
+        echo "AppImage does not require system installation: $pkg_file"
+        ;;
+    esac
+  } > "$install_log" 2>&1
 }
 
 manual_install_hint() {
