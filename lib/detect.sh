@@ -60,6 +60,25 @@ configure_product() {
   esac
 }
 
+# detect_exec <staged-opt-dir>
+# Resolves the main application binary inside the unpacked tree.
+# Google renamed the agent binary from 'antigravity' to 'antigravity-app' in 2.42.0.
+detect_exec() {
+  local appdir="$1" cand
+  local -a candidates=("$AG_EXEC")
+  case "$AG_PRODUCT" in
+    agent) candidates=(antigravity-app antigravity) ;;
+    ide)   candidates=(antigravity-ide antigravity) ;;
+  esac
+  for cand in "${candidates[@]}"; do
+    if [[ -f "$appdir/$cand" ]]; then
+      echo "$cand"
+      return 0
+    fi
+  done
+  die "could not locate application binary in $appdir (tried: ${candidates[*]})"
+}
+
 # detect_arch <path-to-app-binary>
 # Inspects the ELF and publishes the architecture under each packaging system's
 # own naming scheme. This is what makes the script work unchanged if Google ever

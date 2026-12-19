@@ -171,8 +171,9 @@ build_stage() {
   local optdir; optdir=$(stage_application "$tarball" "$STAGE")
 
   # Now that the app is unpacked we can read its real version (unless the user
-  # forced one) and its architecture. Everything below may embed these.
+  # forced one), main binary name, and architecture. Everything below may embed these.
   AG_VERSION="${FORCE_VERSION:-$(detect_version "$optdir")}"
+  AG_EXEC="$(detect_exec "$optdir")"
   detect_arch "$optdir/$AG_EXEC"
   ok "Detected: $AG_NAME $AG_VERSION ($AG_ARCH_RPM)  (package id: $AG_ID)"
 
