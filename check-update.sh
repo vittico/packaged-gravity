@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #
 # check-update.sh - check for upstream Google Antigravity releases, download
 # and package new versions with build.sh (DEB, RPM, or AppImage), optionally

@@ -1,4 +1,5 @@
 # shellcheck shell=bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #
 # common.sh - logging, small helpers and tool detection shared by the build.
 #

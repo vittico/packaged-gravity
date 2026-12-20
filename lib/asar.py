@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Minimal read-only reader for Electron ASAR archives.
 
 The Antigravity *agent* ships its application code (and its window icon) inside

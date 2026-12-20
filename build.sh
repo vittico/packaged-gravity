@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #
 # build.sh - build native Linux packages (.rpm and/or .deb) from an official
 # Antigravity Linux release tarball (the IDE or the coding agent).

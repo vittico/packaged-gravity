@@ -12,6 +12,8 @@ Thanks for your interest in improving **packaged-gravity**!
   toolchains.
 - Match the existing style: small focused functions, `lib/<area>.sh` modules,
   and comments that explain *why*, not *what*.
+- **Licensing:** Contributions to this repository are licensed under
+  [MITNC-1.0](LICENSE) (`LicenseRef-MITNC-1.0`).
 
 ## Development setup
 

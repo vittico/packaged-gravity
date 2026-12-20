@@ -1,4 +1,5 @@
 # shellcheck shell=bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #
 # stage.sh - assemble a clean FHS install tree that both the .rpm and .deb
 # builders package verbatim. The tree mirrors what ends up on the user's disk:
@@ -149,8 +150,8 @@ This package was assembled from Google's official Antigravity Linux release
 using the packaged-gravity packaging scripts (https://github.com/vittico/packaged-gravity).
 
 The Antigravity application is proprietary software owned by Google. The
-packaging scripts themselves are MIT licensed; redistribution of the packaged
-binaries is subject to Google's terms.
+packaging scripts themselves are licensed under MITNC-1.0 (LicenseRef-MITNC-1.0);
+redistribution of the packaged binaries is subject to Google's terms.
 EOF
   # Preserve any upstream licence text shipped in the tarball.
   local lic

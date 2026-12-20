@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #
 # manage-cron.sh - initialize config and manage the periodic Antigravity
 # update checker (systemd user timer or classic user crontab).

@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="#-buy-me-a-coffee"><img alt="Buy Me A Coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-FFDD00?style=flat-square"></a>
-  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green.svg?style=flat-square">
+  <a href="LICENSE"><img alt="License: MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red.svg?style=flat-square"></a>
   <img alt="Shell" src="https://img.shields.io/badge/Made%20with-Bash-1f425f.svg?style=flat-square">
 </p>
 
@@ -374,7 +374,9 @@ PRs and issues welcome! See [CONTRIBUTING.md](CONTRIBUTING.md). Especially wante
 
 ## ⚖️ Licensing
 
-The **packaging scripts in this repository are [MIT licensed](LICENSE).**
+The **packaging scripts in this repository are licensed under [MITNC-1.0](LICENSE)**
+(`LicenseRef-MITNC-1.0`) — permissive MIT-style terms for everyone except
+Anthropic, PBC (source-available; see [LICENSE](LICENSE) for full terms).
 
 The **Antigravity application is proprietary software owned by Google.** This
 project does **not** include, redistribute, or modify Antigravity — it only

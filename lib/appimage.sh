@@ -1,4 +1,5 @@
 # shellcheck shell=bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #
 # appimage.sh - turn the staged tree into a self-contained .AppImage.
 #

@@ -1,4 +1,5 @@
 # shellcheck shell=bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #
 # deb.sh - turn the staged tree into a .deb using dpkg-deb.
 #

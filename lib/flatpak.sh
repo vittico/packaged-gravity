@@ -1,4 +1,5 @@
 # shellcheck shell=bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #
 # flatpak.sh - build a Flatpak bundle (EXPERIMENTAL).
 #

@@ -1,4 +1,5 @@
 # shellcheck shell=bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #
 # notify-mail.sh - send plain-text email notifications (with optional log file
 # attachments) via the host's local sendmail / Postfix MTA.

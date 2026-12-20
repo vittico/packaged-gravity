@@ -1,4 +1,5 @@
 # shellcheck shell=bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #
 # detect.sh - figure out which Antigravity product a tarball contains and what
 # its version is, then publish a consistent set of per-product metadata that
